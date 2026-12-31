@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+/* Palet bawaan Tailwind dimatikan supaya hanya warna DESAIN bagian 2 yang bisa dipakai. */
+@theme static {
+  --color-*: initial;
+  --color-tinta: #33263f;
+  --color-langit: #a6dcd6;
+  --color-langit-muda: #c9ebdf;
+  --color-bukit: #6fb5ad;
+  --color-rumput-muda: #a8cf62;
+  --color-rumput: #8fbf52;
+  --color-rumput-tua: #76ab48;
+  --color-tanah: #a56c4b;
+  --color-tanah-tua: #6d4139;
+  --color-batu: #c3bdd6;
+  --color-kertas: #fbfdfb;
+  --color-kamboja: #f6c437;
+  --color-genteng: #d9674f;
+}
+
+@theme inline {
+  --font-judul: var(--font-grandstander), system-ui, sans-serif;
+  --font-isi: var(--font-andika), system-ui, sans-serif;
+
+  --animate-titik: titik 1s steps(1) infinite;
+
+  @keyframes titik {
+    0% {
+      opacity: 0.2;
+    }
+    33% {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-langit);
+    color: var(--color-tinta);
+    font-family: var(--font-andika), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-grandstander), system-ui, sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Celah kertas membuat garis fokus tetap terlihat di atas tanah yang gelap. */
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-kertas);
+  }
+}
