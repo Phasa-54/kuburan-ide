@@ -16,7 +16,7 @@ export function parseCursor(value: string): Cursor | null {
 }
 
 /** Disebut satu per satu supaya deskripsi tidak pernah ikut terkirim. */
-function toSummary(grave: Grave, revivalCount: number): GraveSummary {
+function toSummary(grave: Grave): GraveSummary {
   return {
     id: grave.id,
     title: grave.title,
@@ -26,7 +26,8 @@ function toSummary(grave: Grave, revivalCount: number): GraveSummary {
     diedOn: grave.diedOn,
     cause: grave.cause,
     model: grave.model,
-    revivalCount,
+    // Jumlah pengambil contoh, sampai tabel `revivals` ada.
+    revivalCount: [0, 1, 0, 3, 0, 0, 6][grave.title.length % 7],
   };
 }
 
@@ -49,8 +50,21 @@ export async function getGraves(cursor: Cursor | null = null): Promise<GravePage
 
   const page = older.slice(0, PAGE_SIZE);
   return {
-    // Jumlah pengambil contoh, sampai tabel `revivals` ada.
-    graves: page.map((grave) => toSummary(grave, [0, 1, 0, 3, 0, 0, 6][grave.title.length % 7])),
+    graves: page.map(toSummary),
     nextCursor: older.length > PAGE_SIZE ? encodeCursor(page[page.length - 1]) : null,
   };
+}
+
+const findVisible = (id: string) =>
+  MANY_SAMPLE_GRAVES.find((grave) => grave.id === id && grave.status === "visible");
+
+/** Satu makam tanpa deskripsinya. `null` kalau tidak ada, ditahan, atau disembunyikan. */
+export async function getGrave(id: string): Promise<GraveSummary | null> {
+  const grave = findVisible(id);
+  return grave ? toSummary(grave) : null;
+}
+
+/** Hanya untuk route handler yang dipanggil saat makamnya digali. */
+export async function getDescription(id: string): Promise<string | null> {
+  return findVisible(id)?.description ?? null;
 }

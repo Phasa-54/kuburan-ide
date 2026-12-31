@@ -26,6 +26,10 @@ export const CAUSE_LABELS = {
   lainnya: "lainnya",
 } as const;
 export type Cause = keyof typeof CAUSE_LABELS;
+/** Sambungan untuk "meninggal ... karena". */
+export function causeClause(cause: Cause): string {
+  return `karena ${cause === "lainnya" ? "sebab lain" : CAUSE_LABELS[cause]}`;
+}
 export const CAUSES = Object.keys(CAUSE_LABELS) as Cause[];
 
 export const DEFAULT_OWNER_NAME = "Anonim";

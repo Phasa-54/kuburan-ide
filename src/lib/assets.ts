@@ -6,11 +6,19 @@ import daunKamboja from "../../docs/desain/aset/daun-kamboja.svg";
 import galiCacing from "../../docs/desain/aset/gali-cacing.svg";
 import galiCangkir from "../../docs/desain/aset/gali-cangkir.svg";
 import galiDisket from "../../docs/desain/aset/gali-disket.svg";
+import galiGumpal from "../../docs/desain/aset/gali-gumpal.svg";
 import galiKabel from "../../docs/desain/aset/gali-kabel.svg";
+import galiKertas from "../../docs/desain/aset/gali-kertas.svg";
 import galiLatar from "../../docs/desain/aset/gali-latar.svg";
 import galiLubang from "../../docs/desain/aset/gali-lubang.svg";
+import galiLubang1 from "../../docs/desain/aset/gali-lubang-1.svg";
+import galiLubang2 from "../../docs/desain/aset/gali-lubang-2.svg";
+import galiLubang3 from "../../docs/desain/aset/gali-lubang-3.svg";
+import galiLubang4 from "../../docs/desain/aset/gali-lubang-4.svg";
 import galiPeti from "../../docs/desain/aset/gali-peti.svg";
+import galiPetiKosong from "../../docs/desain/aset/gali-peti-kosong.svg";
 import galiTanah from "../../docs/desain/aset/gali-tanah.svg";
+import galiTutup from "../../docs/desain/aset/gali-tutup.svg";
 import gundukan from "../../docs/desain/aset/gundukan.svg";
 import jalan from "../../docs/desain/aset/jalan.svg";
 import jemuran from "../../docs/desain/aset/jemuran.svg";
@@ -48,11 +56,19 @@ export const ASSETS = {
   "gali-cacing": galiCacing,
   "gali-cangkir": galiCangkir,
   "gali-disket": galiDisket,
+  "gali-gumpal": galiGumpal,
   "gali-kabel": galiKabel,
+  "gali-kertas": galiKertas,
   "gali-latar": galiLatar,
   "gali-lubang": galiLubang,
+  "gali-lubang-1": galiLubang1,
+  "gali-lubang-2": galiLubang2,
+  "gali-lubang-3": galiLubang3,
+  "gali-lubang-4": galiLubang4,
   "gali-peti": galiPeti,
+  "gali-peti-kosong": galiPetiKosong,
   "gali-tanah": galiTanah,
+  "gali-tutup": galiTutup,
   gundukan,
   jalan,
   jemuran,

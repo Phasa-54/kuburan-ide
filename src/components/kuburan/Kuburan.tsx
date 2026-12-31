@@ -16,6 +16,7 @@ import { Papan } from "./Papan";
 import { Petak } from "./Petak";
 import { GRAVES_PER_PETAK, LAYER } from "./scenery";
 import { Ujung, type UjungState } from "./Ujung";
+import { readPosition, savePosition } from "./position";
 import { useGraves } from "./useGraves";
 import { useStripScroll } from "./useStripScroll";
 
@@ -26,6 +27,9 @@ export function Kuburan({ initial }: { initial: GravePage }) {
   const { graves, nextCursor, status, loadMore, loadMoreIfReady } = useGraves(initial);
   const stripRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  // Posisi dalam satuan petak, supaya tetap benar walau ukuran layar berubah.
+  const position = useRef(0);
+  const restoreTo = useRef<number | null>(null);
   const { scrollBy, scrollToLeft, dragging, dragHandlers } = useStripScroll(stripRef);
 
   const [view, setView] = useState({ first: 0, last: 1, atStart: true, atEnd: false });
@@ -46,8 +50,22 @@ export function Kuburan({ initial }: { initial: GravePage }) {
     const petak = strip?.querySelector("[data-petak]");
     if (!strip || !petak) return;
 
-    const { scrollLeft, clientWidth, scrollWidth } = strip;
+    const { clientWidth, scrollWidth } = strip;
     const width = petak.getBoundingClientRect().width;
+    // Sedang disembunyikan karena pengunjung ada di halaman lain.
+    if (width === 0) return;
+
+    if (restoreTo.current !== null) {
+      // Belum cukup panjang: pergi ke ujung dulu, yang memicu pemuatan berikutnya.
+      const goal = restoreTo.current * width;
+      const max = scrollWidth - clientWidth;
+      if (goal <= max) restoreTo.current = null;
+      strip.scrollLeft = Math.min(goal, max);
+    } else {
+      position.current = strip.scrollLeft / width;
+    }
+
+    const { scrollLeft } = strip;
     const remaining = scrollWidth - clientWidth - scrollLeft;
     const next = {
       first: Math.floor(scrollLeft / width) - 1,
@@ -70,6 +88,21 @@ export function Kuburan({ initial }: { initial: GravePage }) {
     if (rowRef.current) observer.observe(rowRef.current);
     return () => observer.disconnect();
   }, [measure]);
+
+  useEffect(() => {
+    restoreTo.current = readPosition();
+    const save = () => savePosition(restoreTo.current ?? position.current);
+    const cancel = () => (restoreTo.current = null);
+
+    window.addEventListener("pagehide", save);
+    const inputs = ["pointerdown", "wheel", "keydown"] as const;
+    for (const type of inputs) window.addEventListener(type, cancel, { passive: true });
+    return () => {
+      save();
+      window.removeEventListener("pagehide", save);
+      for (const type of inputs) window.removeEventListener(type, cancel);
+    };
+  }, []);
 
   // "Coba lagi" hilang setelah berhasil, jadi fokusnya diteruskan ke makam yang baru.
   useEffect(() => {

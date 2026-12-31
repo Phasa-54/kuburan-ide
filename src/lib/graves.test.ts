@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getGraves, PAGE_SIZE, parseCursor } from "./graves";
+import { getDescription, getGrave, getGraves, PAGE_SIZE, parseCursor } from "./graves";
 import { MANY_SAMPLE_GRAVES } from "@/data/sample-graves";
 
 describe("getGraves", () => {
@@ -32,3 +32,17 @@ it.each(["", "abc", "123", "123_pendek", "_wk24jamBgs", "1_wk24jamBgs'--"])(
   "parseCursor menolak %j",
   (value) => expect(parseCursor(value)).toBeNull(),
 );
+
+describe("getGrave dan getDescription", () => {
+  it("memisahkan ringkasan dari deskripsi", async () => {
+    const grave = await getGrave("wk24jamBgs");
+    expect(grave?.title).toBe("Warung kopi 24 jam");
+    expect(grave).not.toHaveProperty("description");
+    expect(await getDescription("wk24jamBgs")).toContain("Warung kopi");
+  });
+
+  it("menghasilkan null untuk makam yang tidak ada", async () => {
+    expect(await getGrave("tidakAda00")).toBeNull();
+    expect(await getDescription("tidakAda00")).toBeNull();
+  });
+});

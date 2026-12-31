@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Aset } from "../Aset";
 import { Tombol } from "../Tombol";
 import { tombolClass } from "../tombolClass";
@@ -16,6 +16,13 @@ export function KartuMakam({ grave, onClose }: KartuMakamProps) {
   useEffect(() => {
     if (grave) dialogRef.current?.showModal();
   }, [grave]);
+
+  // Next menyembunyikan halaman ini saat pindah ke makam, bukan membongkarnya. Dialog
+  // harus ditutup sendiri supaya tidak ikut terbuka lagi waktu pengunjung kembali.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    return () => dialog?.close();
+  }, []);
 
   const close = () => dialogRef.current?.close();
 
@@ -56,7 +63,7 @@ export function KartuMakam({ grave, onClose }: KartuMakamProps) {
             </dd>
           </dl>
           <div className="flex flex-wrap gap-3">
-            <Link href={`/makam/${grave.id}`} prefetch={false} className={tombolClass()}>
+            <Link href={`/makam/${grave.id}`} prefetch className={tombolClass()}>
               Gali makam ini
             </Link>
             <Tombol variant="secondary" onClick={close}>
