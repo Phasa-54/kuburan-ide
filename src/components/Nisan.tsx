@@ -2,10 +2,18 @@ import type { CSSProperties } from "react";
 import { Aset } from "./Aset";
 import { formatYears } from "@/lib/dates";
 import type { NisanContent } from "@/lib/grave";
-import { NISAN_LAYOUT, showsEpitaph, titleSize, toCqw } from "@/lib/nisan";
+import {
+  NISAN_LAYOUT,
+  showsEpitaph,
+  TITLE_ONLY_FACTOR,
+  titleSize,
+  toCqw,
+} from "@/lib/nisan";
 
 type NisanProps = {
   grave: NisanContent;
+  /** Hanya judul, maksimal 2 baris. */
+  titleOnly?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -14,7 +22,7 @@ type NisanProps = {
  * Satu nisan dengan tulisannya. Lebarnya mengikuti induk dan hurufnya ikut membesar.
  * Semua elemennya `span` supaya bisa ditaruh di dalam tautan, tombol, atau label.
  */
-export function Nisan({ grave, className = "", style }: NisanProps) {
+export function Nisan({ grave, titleOnly = false, className = "", style }: NisanProps) {
   const { title, ownerName, epitaph, bornOn, diedOn, model } = grave;
   const { box } = NISAN_LAYOUT[model];
 
@@ -35,29 +43,38 @@ export function Nisan({ grave, className = "", style }: NisanProps) {
         }}
       >
         <span
-          className="block font-bold text-balance wrap-anywhere"
-          style={{ fontSize: toCqw(titleSize(title, model)) }}
+          className={`font-bold text-balance wrap-anywhere ${titleOnly ? "line-clamp-2" : "block"}`}
+          style={{
+            fontSize: toCqw(
+              titleSize(title, model) * (titleOnly ? TITLE_ONLY_FACTOR : 1),
+            ),
+          }}
         >
           {title}
-        </span>{" "}
-        <span
-          className="block truncate"
-          style={{ fontSize: toCqw(15), marginTop: toCqw(4) }}
-        >
-          {ownerName}
-        </span>{" "}
-        <span className="block truncate" style={{ fontSize: toCqw(15) }}>
-          {formatYears(bornOn, diedOn)}
         </span>
-        {showsEpitaph(title, epitaph, model) && (
+        {!titleOnly && (
           <>
             {" "}
             <span
-              className="block text-balance"
-              style={{ fontSize: toCqw(16), marginTop: toCqw(7) }}
+              className="block truncate"
+              style={{ fontSize: toCqw(15), marginTop: toCqw(4) }}
             >
-              {epitaph}
+              {ownerName}
+            </span>{" "}
+            <span className="block truncate" style={{ fontSize: toCqw(15) }}>
+              {formatYears(bornOn, diedOn)}
             </span>
+            {showsEpitaph(title, epitaph, model) && (
+              <>
+                {" "}
+                <span
+                  className="block text-balance"
+                  style={{ fontSize: toCqw(16), marginTop: toCqw(7) }}
+                >
+                  {epitaph}
+                </span>
+              </>
+            )}
           </>
         )}
       </span>

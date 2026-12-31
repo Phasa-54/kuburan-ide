@@ -59,3 +59,29 @@
     box-shadow: 0 0 0 3px var(--color-kertas);
   }
 }
+
+@layer components {
+  /* Dibulatkan ke piksel utuh supaya sambungan petak tidak jatuh di tengah piksel. */
+  .kuburan {
+    --tinggi: max(100svh, 560px);
+    --petak: round(var(--tinggi) * 1.6, 1px);
+    height: var(--tinggi);
+  }
+
+  .kartu[open] {
+    animation: kartu 160ms steps(3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kartu[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes kartu {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

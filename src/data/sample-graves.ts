@@ -187,3 +187,16 @@ export const SAMPLE_GRAVES: Grave[] = samples.map((sample, index) => {
     createdAt,
   };
 });
+
+/** Data yang sama diulang sampai 40 makam, supaya pemuatan bertahap bisa dicoba. */
+export const MANY_SAMPLE_GRAVES: Grave[] = Array.from({ length: 40 }, (_, index) => {
+  const source = SAMPLE_GRAVES[index % SAMPLE_GRAVES.length];
+  const round = Math.floor(index / SAMPLE_GRAVES.length);
+  const createdAt = new Date(NEWEST - index * DAY);
+  return {
+    ...source,
+    id: round === 0 ? source.id : `${source.id.slice(0, 8)}-${round}`,
+    consentedAt: createdAt,
+    createdAt,
+  };
+});

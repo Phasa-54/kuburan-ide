@@ -1,7 +1,6 @@
-export default function Home() {
-  return (
-    <main className="px-6 py-12 sm:px-18">
-      <h1 className="text-[clamp(52px,14vw,96px)]">Kuburan Ide</h1>
-    </main>
-  );
+import { Kuburan } from "@/components/kuburan/Kuburan";
+import { getGraves } from "@/lib/graves";
+
+export default async function Home() {
+  return <Kuburan initial={await getGraves()} />;
 }

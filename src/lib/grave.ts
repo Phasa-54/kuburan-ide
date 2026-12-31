@@ -58,8 +58,10 @@ export type GraveSummary = Pick<
   | "diedOn"
   | "cause"
   | "model"
-  | "createdAt"
->;
+> & { revivalCount: number };
+
+/** Satu kali ambil. `nextCursor` bernilai null kalau sudah habis. */
+export type GravePage = { graves: GraveSummary[]; nextCursor: string | null };
 
 /** Yang dibutuhkan untuk menggambar nisan, termasuk pratinjau di form. */
 export type NisanContent = Pick<

@@ -1,18 +1,14 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import { tombolClass, type TombolVariant } from "./tombolClass";
 
 type TombolProps = ComponentProps<"button"> & {
   /** Satu layar hanya boleh punya satu tombol `primary`. */
-  variant?: "primary" | "secondary";
+  variant?: TombolVariant;
   /** Sedang mengirim: klik diabaikan, tapi fokus tidak hilang. */
   pending?: boolean;
   pendingLabel?: string;
-};
-
-const BACKGROUND = {
-  primary: "bg-kamboja",
-  secondary: "bg-kertas",
 };
 
 export function Tombol({
@@ -36,7 +32,7 @@ export function Tombol({
         if (pending) event.preventDefault();
         else onClick?.(event);
       }}
-      className={`inline-flex min-h-12 items-center justify-center rounded-[14px_18px_12px_20px] border-4 border-tinta px-6 py-1.5 font-judul text-lg leading-tight font-bold text-tinta enabled:cursor-pointer enabled:not-aria-disabled:hover:-translate-y-0.5 enabled:not-aria-disabled:hover:shadow-[0_4px_0_var(--color-tinta)] enabled:not-aria-disabled:active:translate-y-0.5 enabled:not-aria-disabled:active:shadow-none disabled:cursor-not-allowed disabled:border-dashed disabled:bg-batu aria-disabled:cursor-progress ${BACKGROUND[variant]} ${className}`}
+      className={`${tombolClass(variant)} ${className}`}
     >
       {pending ? (
         <span>

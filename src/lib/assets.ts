@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import awan from "../../docs/desain/aset/awan.svg";
+import ayam from "../../docs/desain/aset/ayam.svg";
 import bungaKamboja from "../../docs/desain/aset/bunga-kamboja.svg";
 import daunKamboja from "../../docs/desain/aset/daun-kamboja.svg";
 import galiCacing from "../../docs/desain/aset/gali-cacing.svg";
@@ -12,10 +13,12 @@ import galiPeti from "../../docs/desain/aset/gali-peti.svg";
 import galiTanah from "../../docs/desain/aset/gali-tanah.svg";
 import gundukan from "../../docs/desain/aset/gundukan.svg";
 import jalan from "../../docs/desain/aset/jalan.svg";
+import jemuran from "../../docs/desain/aset/jemuran.svg";
 import kucing from "../../docs/desain/aset/kucing.svg";
 import latarBukit from "../../docs/desain/aset/latar-bukit.svg";
 import latarLangit from "../../docs/desain/aset/latar-langit.svg";
 import latarRumput from "../../docs/desain/aset/latar-rumput.svg";
+import layangan from "../../docs/desain/aset/layangan.svg";
 import nisanBohlam from "../../docs/desain/aset/nisan-bohlam.svg";
 import nisanBuku from "../../docs/desain/aset/nisan-buku.svg";
 import nisanKardus from "../../docs/desain/aset/nisan-kardus.svg";
@@ -23,6 +26,7 @@ import nisanKaset from "../../docs/desain/aset/nisan-kaset.svg";
 import nisanKecil from "../../docs/desain/aset/nisan-kecil.svg";
 import nisanKlasik from "../../docs/desain/aset/nisan-klasik.svg";
 import nisanMonitor from "../../docs/desain/aset/nisan-monitor.svg";
+import pagar from "../../docs/desain/aset/pagar.svg";
 import pohonKamboja from "../../docs/desain/aset/pohon-kamboja.svg";
 import pohonKelapa from "../../docs/desain/aset/pohon-kelapa.svg";
 import rumah from "../../docs/desain/aset/rumah.svg";
@@ -38,6 +42,7 @@ import tunas3 from "../../docs/desain/aset/tunas-3.svg";
  */
 export const ASSETS = {
   awan,
+  ayam,
   "bunga-kamboja": bungaKamboja,
   "daun-kamboja": daunKamboja,
   "gali-cacing": galiCacing,
@@ -50,10 +55,12 @@ export const ASSETS = {
   "gali-tanah": galiTanah,
   gundukan,
   jalan,
+  jemuran,
   kucing,
   "latar-bukit": latarBukit,
   "latar-langit": latarLangit,
   "latar-rumput": latarRumput,
+  layangan,
   "nisan-bohlam": nisanBohlam,
   "nisan-buku": nisanBuku,
   "nisan-kardus": nisanKardus,
@@ -61,6 +68,7 @@ export const ASSETS = {
   "nisan-kecil": nisanKecil,
   "nisan-klasik": nisanKlasik,
   "nisan-monitor": nisanMonitor,
+  pagar,
   "pohon-kamboja": pohonKamboja,
   "pohon-kelapa": pohonKelapa,
   rumah,
